@@ -310,7 +310,8 @@ type Connector struct {
 	opts connOptions
 }
 
-// Deprecated: Sync is deprecated and will be removed in a future release. Use the `tursogo` package instead. Learn more: https://tur.so/newsync
+// Sync pulls the primary's new frames into the embedded replica once and
+// reports the replica's frame number and how many frames the pull applied.
 func (c *Connector) Sync() (Replicated, error) {
 	return libsqlSync(c.nativeDbPtr)
 }
